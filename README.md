@@ -28,7 +28,7 @@ If you run the engine yourself:
 
 ## Works with
 
-Sniper can be run by Grok Bot, Muse, or an assistant from any of the larger SI companies, when you explicitly ask it to help. Any assistant that can read files and run Python can read a packet you point at. No official partnership or endorsement is implied. Skills stay opt-in.
+Sniper can be run by Grok Bot, Muse, or any other assistant, when you explicitly ask it to help. Any assistant that can read files and run Python can read a packet you point at. No official partnership or endorsement is implied. Skills stay opt-in.
 
 ## Contents
 
@@ -64,13 +64,13 @@ Four pieces that work together:
 3. **GitHub sign-in and repo attach** (`bots/sniper_github.py`). Sign in once with GitHub's device code, list your repos, and attach one to a launch.
 4. **Contribution review and uploader** (also `bots/sniper_github.py`). Scans pull requests and suggestion files from other people, queues them for **you** to review, and packages and publishes your own uploads and releases. Nothing auto-merges.
 
-Around those: an SI "brain" (Grok, OpenAI, Claude, any OpenAI-compatible endpoint, or local Ollama), alerts to your phone, a console dashboard, nightly self-review, and opt-in notes in `skills/`. Those notes are research and suggestion format. They are not loaded unless you ask, and they do not trade.
+Around those: an agent "brain" (Grok, OpenAI, Claude, any OpenAI-compatible endpoint, or local Ollama), alerts to your phone, a console dashboard, nightly self-review, and opt-in notes in `skills/`. Those notes are research and suggestion format. They are not loaded unless you ask, and they do not trade.
 
 **Who it's for:** people who can run Python and who understand Solana memecoins and their risks. An assistant is optional, and only when you ask it.
 
 ## Glossary
 
-- **SI agent:** an assistant you explicitly ask to read packets. It suggests. You approve. The engine executes only an approved signal, inside the gates.
+- **Agent:** an assistant you explicitly ask to read packets. It suggests. You approve. The engine executes only an approved signal, inside the gates.
 - **Packet / card:** a JSON file the bots write to `inbox/` (or `json_relay/`) for the agent: candidates, rug-check verdicts, acks, alerts.
 - **Signal:** what the agent writes back to `json_relay/agent_signals.json` (buy, sell, set_protection_batch).
 - **Ack / confirmation:** the bot's answer to every signal (`signal_ack_*`, `trade_confirmation_*` or `signal_failure_*` with a reason), echoing your `request_id`.
@@ -179,7 +179,7 @@ Plain English rules for any agent running this drop:
 | `automations/` | Inbox-check prompts for your agent to schedule: sniper lane, warden lane, misc lane, morning brief (see Quick start step 8). |
 | `rules/` | Your personal trading rules (`rules.example.md` to start). |
 | `learnings/` | Lessons the nightly review writes down. |
-| `inbox/` | Agent inbox: new cards, rejected signals, reviews, for your SI agent to read. |
+| `inbox/` | Agent inbox: new cards, rejected signals, reviews, for your agent to read. |
 | `owner_inbox/` | Owner cards: alerts and recaps meant for you. |
 | `json_relay/`, `owner_commands/`, `inbox_results/` | Requests, your commands and finished work (see [How the inbox works](#how-the-inbox-works)). |
 | `bots/tuner/meme_sniper_filter.default.json` | Shipped filter defaults. First run copies it to `meme_sniper_filter.json` (git-ignored), which the bot tunes, so `git pull` stays clean. |
@@ -210,7 +210,7 @@ Plain English rules for any agent running this drop:
 5. **Fill in `bots/.env`** in a text editor: burner wallet (`HOT_WALLET_PRIVATE_KEY`, `HOT_WALLET_ADDRESS`), RPC (`RPC_URL` / `HELIUS_API_KEY`), one brain (`LLM_MAIN` plus that provider's key), and **`SNIPER_PAPER_MODE=1` for your first run**.
 6. **Run it:** `python bots/sniper.py` (Mac/Linux: `python3 bots/sniper.py`). Pick **2 Setup wizard** first, then **1 Start Sniper**. `--help` lists the options.
 7. **Point your agent at `SETUP.md`** so it finishes setup (rules, skills, automations, alerts).
-8. **Set up your inbox checks.** Sniper only writes files; nothing gets decided until your agent checks them. Ask your agent to create one recurring task per prompt below, pasting the prompt file's text as the task (Grok Bot: a routine; Muse or other SI agents: a scheduled task, cron job or heartbeat with the file's text as the prompt). Replace `{AGENT_NAME}` / `{USER}` first, then run each once by hand and check `bot_logs/inbox_cron_audit.log`.
+8. **Set up your inbox checks.** Sniper only writes files; nothing gets decided until your agent checks them. Ask your agent to create one recurring task per prompt below, pasting the prompt file's text as the task (Grok Bot: a routine; Muse or other agents: a scheduled task, cron job or heartbeat with the file's text as the prompt). Replace `{AGENT_NAME}` / `{USER}` first, then run each once by hand and check `bot_logs/inbox_cron_audit.log`.
 
 | Prompt | Suggested frequency | Watches for |
 |---|---|---|
@@ -239,7 +239,7 @@ Wallet (key, address, optional cold wallet), RPC (URL, Helius key, Helius plan),
 Meme Sniper ships as a plugin: 11 agent skills (meme-hunter, ca-intel, forensics, gork-lore and the sub-skills) plus this repo's bots. The manifest is in `.cursor-plugin/plugin.json` (Cursor) and `.grok-plugin/plugin.json` (Grok Bot); both list the same skills.
 
 - **Cursor:** once listed, open **Customize** in the sidebar, find **meme-sniper**, then **Install** (project or user scope). To try it before then, clone this repo into `~/.cursor/plugins/local/meme-sniper`, run **Developer: Reload Window**, and check under **Customize** that the skills show up.
-- **Grok Bot or any other SI agent:** clone the repo. Skills stay opt-in: open one only when you explicitly ask for the sniper. `automations/` is not a session default.
+- **Grok Bot or any other agent:** clone the repo. Skills stay opt-in: open one only when you explicitly ask for the sniper. `automations/` is not a session default.
 
 The bots run on your machine when you start them. Follow [Quick start](#quick-start), then the paper check below. The assistant does not start them for you.
 
